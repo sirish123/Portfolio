@@ -8,6 +8,7 @@ import PlusCashLogo from '@/Images/PlusCash.png'
 export type CompanyName = 'BNY Mellon' | 'ThoughtSpot' | 'PlusCash';
 
 // Update the mappings with type
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 const companyLogos: Record<CompanyName, any> = {
   'BNY Mellon': BNYLogo,
   'ThoughtSpot': ThoughtSpotLogo,

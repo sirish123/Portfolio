@@ -46,7 +46,7 @@ export default function ParticleGame() {
     }
 
     // Mouse interaction
-    let mouse = { x: 0, y: 0 }
+    const mouse = { x: 0, y: 0 }
     canvas.addEventListener('mousemove', (e) => {
       const rect = canvas.getBoundingClientRect()
       mouse.x = e.clientX - rect.left

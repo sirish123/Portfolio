@@ -1,4 +1,4 @@
-import { Home, User, Briefcase, Mail, Code } from 'lucide-react'
+import { Home, Briefcase, Mail, Code } from 'lucide-react'
 import Link from 'next/link'
 
 const navItems = [
