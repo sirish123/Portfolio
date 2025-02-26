@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+:root {
+  --background: #030014;  /* Darker background for better glass effect */
+  --text-primary: #ffffff;
+  --text-secondary: #9ca3af;
+  --accent: #3b82f6;
+  --accent-hover: #2563eb;
+  --glass: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(255, 255, 255, 0.08);
+}
+
+body {
+  background-color: var(--background);
+  color: var(--text-primary);
+  position: relative;
+}
+
+@layer components {
+  .container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+  
+  .section-padding {
+    @apply py-16 md:py-24;
+  }
+
+  .section-padding-small {
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+  }
+
+  .heading {
+    @apply text-3xl md:text-4xl font-bold mb-6;
+  }
+
+  .gradient-text {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-cyan-400;
+  }
+
+  .glass-effect {
+    @apply backdrop-blur-md bg-white/[0.05] border border-white/[0.08] shadow-lg;
+  }
+
+  .glass-card {
+    @apply rounded-xl glass-effect;
+  }
+
+  .glass-button {
+    @apply backdrop-blur-md bg-white/[0.08] hover:bg-white/[0.12] border border-white/[0.08] transition-all duration-300 shadow-lg;
+  }
+}
+
+/* Update the background gradient */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at top right, rgba(59, 130, 246, 0.15), transparent 40%),
+              radial-gradient(circle at bottom left, rgba(56, 189, 248, 0.15), transparent 40%);
+  z-index: -1;
+}
