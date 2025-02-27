@@ -32,26 +32,33 @@ export interface ExperienceCardProps {
 export default function ExperienceCard({ company, logo, period, role, href }: ExperienceCardProps) {
   return (
     <Link href={href} className="block">
-      <div className="glass-card p-6 hover:scale-[1.02] transition-transform cursor-pointer">
-        <div className="flex items-center justify-between gap-6">
-          <div className="flex items-center gap-6">
-            <div className={`relative w-16 h-16 rounded-full overflow-hidden glass-effect p-2 
-              ${needsWhiteBackground[company] ? 'bg-white' : ''}`}>
-              <Image
-                src={companyLogos[company] || logo}
-                alt={`${company} logo`}
-                fill
-                className="object-contain p-1"
-              />
+      <div className="glass-card p-4 sm:p-6 hover:scale-[1.02] transition-transform cursor-pointer">
+        <div className="flex flex-col sm:flex-row items-center sm:justify-between gap-4 sm:gap-6">
+          <div className="flex flex-col sm:flex-row items-center gap-4 sm:gap-6 text-center sm:text-left">
+            {/* Logo */}
+            <div className={`relative flex items-center justify-center w-14 h-14 sm:w-16 sm:h-16 aspect-square rounded-full glass-effect 
+        ${needsWhiteBackground[company] ? 'bg-white' : ''}`}>
+              <div className="relative w-10 h-10 sm:w-12 sm:h-12 aspect-square">
+                <Image
+                  src={companyLogos[company] || logo}
+                  alt={`${company} logo`}
+                  fill
+                  className="object-contain"
+                  sizes="(max-width: 768px) 40px, 48px"
+                />
+              </div>
             </div>
+            {/* Job Details */}
             <div>
-              <h3 className="text-xl font-semibold text-blue-300">{company}</h3>
-              <p className="text-gray-400">{role}</p>
+              <h3 className="text-lg sm:text-xl font-semibold text-blue-300">{company}</h3>
+              <p className="text-gray-400 text-sm sm:text-base">{role}</p>
             </div>
           </div>
-          <p className="text-sm text-gray-500 whitespace-nowrap">{period}</p>
+          {/* Period */}
+          <p className="text-xs sm:text-sm text-gray-500 whitespace-nowrap">{period}</p>
         </div>
       </div>
+
     </Link>
   )
-} 
+}

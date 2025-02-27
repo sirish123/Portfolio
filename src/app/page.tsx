@@ -82,7 +82,7 @@ export default function Home() {
       <ParticleGame />
       <div className="relative z-10">
         <SideNav />
-        
+
         {/* Hero Section */}
         <section id="home" className="container section-padding-small flex flex-col items-center justify-center min-h-screen">
           <div className="glass-card p-8 md:p-12 max-w-5xl w-full">
@@ -95,8 +95,8 @@ export default function Home() {
                   Software Engineer at BNY Mellon | Open Source Enthusiast
                 </p>
                 <p className="text-lg text-gray-400">
-                  A Computer Science undergrad from IIT Tirupati, fueled by caffeine and a knack for 
-                  crafting cool, innovative tech. I'm all about solving puzzles, coding up game-changers, 
+                  A Computer Science undergrad from IIT Tirupati, fueled by caffeine and a knack for
+                  crafting cool, innovative tech. I'm all about solving puzzles, coding up game-changers,
                   and tossing my hat into the open-source ring—because who doesn't love a good git commit?
                 </p>
               </div>
@@ -131,27 +131,37 @@ export default function Home() {
 
         {/* Education Section */}
         <section id="education" className="container section-padding-small">
-          <h2 className="heading gradient-text text-center mb-12">Education</h2>
-          <div className="glass-card p-6 max-w-5xl mx-auto">
-            <div className="flex items-center justify-between gap-6">
-              <div className="flex items-center gap-6">
-                <div className="relative w-16 h-16 rounded-full overflow-hidden glass-effect p-2 bg-white">
-                  <Image
-                    src={IITLogo}
-                    alt="IIT Tirupati logo"
-                    fill
-                    className="object-contain p-1"
-                  />
+          <h2 className="heading gradient-text text-center mb-8 sm:mb-12">Education</h2>
+          <div className="glass-card p-4 sm:p-6 max-w-5xl mx-auto">
+            <div className="flex flex-col sm:flex-row items-center sm:justify-between gap-4 sm:gap-6">
+              <div className="flex flex-col sm:flex-row items-center gap-4 sm:gap-6 text-center sm:text-left">
+                {/* Logo */}
+                <div className="relative flex items-center justify-center w-14 h-14 sm:w-16 sm:h-16 aspect-square rounded-full glass-effect bg-white">
+                  <div className="relative w-10 h-10 sm:w-12 sm:h-12 aspect-square">
+                    <Image
+                      src={IITLogo}
+                      alt="IIT Tirupati logo"
+                      fill
+                      className="object-contain"
+                      sizes="(max-width: 768px) 40px, 48px"
+                    />
+                  </div>
                 </div>
+                {/* College Details */}
                 <div>
-                  <h3 className="text-xl font-semibold text-blue-300">Indian Institute of Technology, Tirupati</h3>
-                  <p className="text-gray-400">B.Tech in Computer Science and Engineering</p>
-                  <div className="mt-2 text-gray-400">
-                    <p>CGPA: 8.5/10</p>
+                  <h3 className="text-lg sm:text-xl font-semibold text-blue-300">
+                    Indian Institute of Technology, Tirupati
+                  </h3>
+                  <p className="text-gray-400 text-sm sm:text-base">
+                    B.Tech in Computer Science and Engineering
+                  </p>
+                  <div className="mt-1 sm:mt-2 text-gray-400">
+                    <p className="text-sm sm:text-base">CGPA: 8.5/10</p>
                   </div>
                 </div>
               </div>
-              <p className="text-sm text-gray-500 whitespace-nowrap">2020 - 2024</p>
+              {/* Year */}
+              <p className="text-xs sm:text-sm text-gray-500 whitespace-nowrap">2020 - 2024</p>
             </div>
           </div>
         </section>
@@ -167,7 +177,7 @@ export default function Home() {
                   <p className="text-gray-400">{projects[currentProject].organization}</p>
                   <p className="text-sm text-gray-500">{projects[currentProject].period}</p>
                 </div>
-                <a 
+                <a
                   href={projects[currentProject].link}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -184,7 +194,7 @@ export default function Home() {
 
               <div className="flex flex-wrap gap-2">
                 {projects[currentProject].tech.map((tech) => (
-                  <span 
+                  <span
                     key={tech}
                     className="px-3 py-1 glass-effect rounded-full text-sm text-blue-300"
                   >
@@ -196,14 +206,14 @@ export default function Home() {
 
             {/* Navigation Buttons */}
             <div className="flex justify-center gap-4 mt-6">
-              <button 
+              <button
                 onClick={prevProject}
                 className="glass-button p-2 rounded-full hover:scale-110 transition-transform"
                 aria-label="Previous project"
               >
                 <ChevronLeft className="w-6 h-6 text-blue-300" />
               </button>
-              <button 
+              <button
                 onClick={nextProject}
                 className="glass-button p-2 rounded-full hover:scale-110 transition-transform"
                 aria-label="Next project"
@@ -218,65 +228,64 @@ export default function Home() {
                 <button
                   key={index}
                   onClick={() => setCurrentProject(index)}
-                  className={`w-2 h-2 rounded-full transition-all ${
-                    index === currentProject 
-                      ? 'bg-blue-400 w-4' 
+                  className={`w-2 h-2 rounded-full transition-all ${index === currentProject
+                      ? 'bg-blue-400 w-4'
                       : 'bg-blue-400/30'
-                  }`}
+                    }`}
                   aria-label={`Go to project ${index + 1}`}
                 />
               ))}
             </div>
           </div>
         </section>
-        
+
         {/* Contact Section */}
         <section id="contact" className="container section-padding">
           <h2 className="heading gradient-text text-center mb-12">Let's Connect</h2>
           <div className="glass-card p-8 max-w-5xl mx-auto">
             <div className="flex flex-wrap justify-center gap-6">
-              <a 
-                href="https://x.com/sirishzlq2024" 
-                target="_blank" 
+              <a
+                href="https://x.com/sirishzlq2024"
+                target="_blank"
                 rel="noopener noreferrer"
                 className="glass-button px-6 py-3 rounded-lg flex items-center gap-2 hover:scale-105 transition-transform"
               >
                 <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
                 </svg>
                 X (Twitter)
               </a>
-              
-              <a 
-                href="https://www.linkedin.com/in/sirish-sekhar-6896b51a7" 
-                target="_blank" 
+
+              <a
+                href="https://www.linkedin.com/in/sirish-sekhar-6896b51a7"
+                target="_blank"
                 rel="noopener noreferrer"
                 className="glass-button px-6 py-3 rounded-lg flex items-center gap-2 hover:scale-105 transition-transform"
               >
                 <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M20.5 2h-17A1.5 1.5 0 002 3.5v17A1.5 1.5 0 003.5 22h17a1.5 1.5 0 001.5-1.5v-17A1.5 1.5 0 0020.5 2zM8 19H5v-9h3zM6.5 8.25A1.75 1.75 0 118.3 6.5a1.78 1.78 0 01-1.8 1.75zM19 19h-3v-4.74c0-1.42-.6-1.93-1.38-1.93A1.74 1.74 0 0013 14.19a.66.66 0 000 .14V19h-3v-9h2.9v1.3a3.11 3.11 0 012.7-1.4c1.55 0 3.36.86 3.36 3.66z"/>
+                  <path d="M20.5 2h-17A1.5 1.5 0 002 3.5v17A1.5 1.5 0 003.5 22h17a1.5 1.5 0 001.5-1.5v-17A1.5 1.5 0 0020.5 2zM8 19H5v-9h3zM6.5 8.25A1.75 1.75 0 118.3 6.5a1.78 1.78 0 01-1.8 1.75zM19 19h-3v-4.74c0-1.42-.6-1.93-1.38-1.93A1.74 1.74 0 0013 14.19a.66.66 0 000 .14V19h-3v-9h2.9v1.3a3.11 3.11 0 012.7-1.4c1.55 0 3.36.86 3.36 3.66z" />
                 </svg>
                 LinkedIn
               </a>
 
-              <a 
-                href="https://github.com/sirish123" 
-                target="_blank" 
+              <a
+                href="https://github.com/sirish123"
+                target="_blank"
                 rel="noopener noreferrer"
                 className="glass-button px-6 py-3 rounded-lg flex items-center gap-2 hover:scale-105 transition-transform"
               >
                 <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0012 2z"/>
+                  <path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0012 2z" />
                 </svg>
                 GitHub
               </a>
 
-              <a 
+              <a
                 href="mailto:sirishzlq2024@gmail.com"
                 className="glass-button px-6 py-3 rounded-lg flex items-center gap-2 hover:scale-105 transition-transform"
               >
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                 </svg>
                 Email
               </a>
