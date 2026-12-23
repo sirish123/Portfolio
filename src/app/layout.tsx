@@ -1,21 +1,14 @@
 import './globals.css'
-import { Inter } from 'next/font/google'
+import { Figtree } from 'next/font/google'
 
-const inter = Inter({ subsets: ['latin'] })
+const body = Figtree({ subsets: ['latin'] })
 
 export const metadata = {
-  title: 'Sirsh Sekhar',
-  description: 'Personal portfolio showcasing my work and skills',
+  title: 'Sirish Sekhar',
+  description: 'Software engineer building LLM solutions for enterprise systems: MCP servers, agent-ready APIs and evals.',
 }
+export const viewport = { themeColor: '#f4eee0' }
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode
-}) {
-  return (
-    <html lang="en">
-      <body className={inter.className}>{children}</body>
-    </html>
-  )
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return <html lang="en"><body className={body.className}>{children}</body></html>
 }
