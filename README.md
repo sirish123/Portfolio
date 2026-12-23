@@ -1,36 +1,52 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# One line
 
-## Getting Started
+My portfolio: **[sirish123.github.io/Portfolio](https://sirish123.github.io/Portfolio/)**
 
-First, run the development server:
+A pen draws one line across a sheet of notebook paper. You scroll to follow it, and ink drawings of the places I've worked and the things I've built rise off the page as you reach them. Then the camera pulls up and you see what the line was writing.
+
+![Server racks drawn in ink, with packages passing through a gate marked V1 to V2](docs/cohesity.jpg)
+
+<details>
+<summary>The ending (spoiler)</summary>
+
+![The whole line seen from above, spelling "sirish" in joined-up handwriting](docs/ending.jpg)
+
+</details>
+
+## Things to try
+
+- Drag on the paper to draw on it.
+- Click Trail, the seedling on the hill, to change its mood.
+- Choose **Plain page** for the same content without the animation. It is also the default if your device asks for reduced motion.
+
+## How it works
+
+There are no 3D model files. Every drawing is built in code with three.js.
+
+- **The line** is one curve through hand-placed points. The camera, the pen and the drawings are all positioned along it.
+- **The ink** comes from custom shaders. Lines wobble slightly and draw themselves on, faces are hatched according to the light, and shadows are hatched onto the paper.
+- **The drawings** begin as flat blueprints on the page and are stretched upwards as you arrive.
+- **The lettering** is my own stroke font, written on as each section appears.
+- **The words** are ordinary HTML over the canvas, so they can be selected, linked to and read by a screen reader.
+
+| Path | What's there |
+| --- | --- |
+| `src/data/content.ts` | All the text about jobs and projects |
+| `src/world/signature.ts` | The handwriting curve |
+| `src/world/ink.ts` | Lines, hatching and shadows |
+| `src/world/stations.ts` | The drawing for each stop |
+| `src/world/World.ts` | Camera, pen, paper and scrolling |
+| `src/components/Journey.tsx` | Connects the page's scroll to the world |
+
+Built with Next.js, React, TypeScript and three.js.
+
+## Run it
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+`npm run build` writes a static site to `out/`. Pushing to `main` builds and deploys it to GitHub Pages through `.github/workflows/pages.yml`.
