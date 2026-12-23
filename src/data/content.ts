@@ -9,7 +9,7 @@ export const jobs: Job[] = [
       'Worked directly with enterprise engineering teams at a European energy company and a European IT services firm to enhance the Cohesity–HPE Morpheus integration: distributed locking for 3-node HA environments, concurrency support, and VMware synchronization, backup and restore workflows',
       'Designed a company-wide API error framework on RFC 9457 (Problem Details for HTTP APIs): every error across Cohesity’s HTTP and RPC backend services returns one machine-readable format with a Universal Message Identifier (UMI), each publicly documented with likely causes and fixes',
       'Built internal MCP (Model Context Protocol) servers that expose API metadata and specifications to agentic tooling, automating V1 to V2 API migration workflows for a Fortune 100 bank’s API team',
-      'Wrote control-plane and data-plane APIs in Go and migrated and validated 250+ previously unmigrated APIs from V1 to V2, standardizing OpenAPI specifications',
+      'Laid out the V1 to V2 API migration plan that API-owning teams across the company followed to move 250+ APIs, and migrated some of them myself. Wrote control-plane and data-plane APIs in Go, standardizing OpenAPI specifications',
       'Designed automated V1/V2 API backward-compatibility validation in CI/CD, cutting verification time from 3 hours to 1 hour while blocking breaking contract changes before release',
       'Revamped the Cohesity API Developer Portal with structured, machine-readable API content that serves both engineers and AI agents',
     ],
