@@ -54,6 +54,12 @@ export const jobs: Job[] = [
 export interface Project { id: string; title: string; heading: string; kind: string; period: string; text: string; role: string; tech: string[]; link: string; linkLabel: string }
 export const projects: Project[] = [
   {
+    id: 'earlyink', title: 'EarlyInk', heading: 'EarlyInk', kind: 'A small drawing model, open on Hugging Face', period: 'Dec 2026',
+    text: 'A 54M-parameter model that draws from words, stroke by stroke. I fine-tuned PenGPT, Sam Greydanus’s open model, with reinforcement learning so it draws better and puts the telling parts first. Claude preferred its drawings to the original’s in 82% of the pairs it judged consistently.',
+    role: 'I built the training environment, the judges and the benchmark with Claude Code.',
+    tech: ['Reinforcement Learning', 'GRPO', 'PyTorch', 'Evals'], link: 'https://huggingface.co/sirish27/earlyink', linkLabel: 'See it on Hugging Face',
+  },
+  {
     id: 'thinktrail', title: 'ThinkTrail', heading: 'ThinkTrail', kind: 'AI Chrome extension, live on the Chrome Web Store', period: 'Nov 2026 - Present',
     text: 'Say what a browsing session is for and press Record. ThinkTrail shows how much of your time served that goal, then turns the pages you read into study notes and flashcards. It runs on-device with Gemini Nano, with your own Claude, OpenAI or Gemini key, or on a hosted Cloudflare Worker.',
     role: 'I designed, built and shipped all of it: the recorder, the AI analysis, the reports and flashcards, the Cloudflare backend, and sync to Notion and Obsidian.',

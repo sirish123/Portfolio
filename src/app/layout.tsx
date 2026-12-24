@@ -7,7 +7,7 @@ export const metadata = {
   title: 'Sirish Sekhar',
   description: 'Software engineer building LLM solutions for enterprise systems: MCP servers, agent-ready APIs and evals.',
 }
-export const viewport = { themeColor: '#f4eee0' }
+export const viewport = { themeColor: '#ffffff' }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return <html lang="en"><body className={body.className}>{children}</body></html>

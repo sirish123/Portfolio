@@ -1,60 +1,81 @@
 import Link from 'next/link'
 import Image from 'next/image'
-import Hand from '@/components/Hand'
-import Journey from '@/components/Journey'
 import photo from '@/Images/sirish.jpeg'
 import { jobs, links, projects } from '@/data/content'
+import Stage from '@/play/Stage'
+import Guess from '@/play/Guess'
+import Tone from '@/play/Tone'
 
-function Chapter({ id, side, children }: { id: string; side: 'left' | 'right' | 'end'; children: React.ReactNode }) {
-  return <section id={id} data-stop data-side={side} className={`chapter ${side}`}><div className="words"><div className="sheet">{children}</div></div></section>
-}
+const out = (href: string) => (href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})
+const Links = () => <ul className="reach">{links.map((l) => <li key={l.label}><a href={l.href} {...out(l.href)}>{l.label}</a></li>)}</ul>
 
 export default function Home() {
+  const [earlyink, ...rest] = projects
   return (
-    <Journey>
-      <main>
-        <Chapter id="hello" side="left">
-          <h1><Hand>Sirish Sekhar</Hand></h1>
-          <Image className="only-plain portrait" src={photo} alt="Sirish Sekhar, smiling at a cafe table" width={220} height={220} priority />
-          <p className="lead">I get AI into production inside large enterprises. I built MCP servers that automate API migration for a Fortune 100 bank, helped ship the LLM pipeline that saved BNY $1 million, and designed the error standard for every Cohesity API.</p>
-          <p>Software engineer at Cohesity in Bengaluru.</p>
-          <p className="only-world cue">Scroll to follow the pen.<span className="mouse"> Drag anywhere on the paper to draw.</span></p>
-        </Chapter>
+    <div className="site">
+      <header className="bar">
+        <a href="#top" className="me"><Image src={photo} alt="" width={36} height={36} />Sirish Sekhar</a>
+        <nav aria-label="Sections"><a href="#work">Work</a><a href="#play">Play</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
+      </header>
+      <main id="top">
+        <section className="hello">
+          <div>
+            <h1>Hi, I’m Sirish.</h1>
+            <p className="big">I get AI into production inside large enterprises. I’m a software engineer at <a href="#cohesity">Cohesity</a>, where I lead partner integrations and build MCP servers. Before that I helped ship the LLM pipeline that saved <a href="#bny">BNY</a> $1&nbsp;million.</p>
+            <Links />
+          </div>
+          <div><Stage scene="sheet" className="sheet-stage" /><p className="small">Drawn by <a href="#play">EarlyInk</a>, my fine-tuned version of <a href="https://github.com/greydanus/pengpt" target="_blank" rel="noopener noreferrer">PenGPT</a> by Sam Greydanus. Tap one for another.</p></div>
+        </section>
 
-        {jobs.map((j, i) => (
-          <Chapter key={j.slug} id={i === 0 ? 'work' : j.slug} side={i % 2 ? 'left' : 'right'}>
-            <h2><Hand>{j.company}</Hand></h2>
-            <p className="meta">{j.role}<br />{j.period}</p>
-            <p className="lead">{j.line}</p>
-            <dl>{j.facts.map(([n, t]) => <div key={n}><dt>{n}</dt><dd>{t}</dd></div>)}</dl>
-            <Link className="ink-link" href={`/experience/${j.slug}`}>Everything I did at {j.company}</Link>
-          </Chapter>
-        ))}
+        <section id="work">
+          <h2>Work</h2>
+          {jobs.map((j) => (
+            <article key={j.slug} id={j.slug} className="row">
+              <div>
+                <h3>{j.company}</h3>
+                <p className="when">{j.role}, {j.period.replace(' - ', ' to ')}</p>
+                <p>{j.line}</p>
+                <ul className="facts">{j.facts.map(([n, t]) => <li key={n}><b>{n}</b> {t}</li>)}</ul>
+                <Link href={`/experience/${j.slug}`}>More about {j.company}</Link>
+              </div>
+              <Stage scene={j.slug} />
+            </article>
+          ))}
+        </section>
 
-        {projects.map((p, i) => (
-          <Chapter key={p.id} id={i === 0 ? 'projects' : p.id} side={i % 2 ? 'left' : 'right'}>
-            <h2><Hand>{p.heading}</Hand></h2>
-            <p className="meta">{p.heading !== p.title && <><cite>{p.title}</cite><br /></>}{p.kind}<br />{p.period}</p>
-            <p>{p.text}</p>
-            <p>{p.role}</p>
-            <p className="tech">{p.tech.join(', ')}</p>
-            <a className="ink-link" href={p.link} target="_blank" rel="noopener noreferrer">{p.linkLabel}</a>
-          </Chapter>
-        ))}
+        <section id="play">
+          <h2>Can you guess it before the AI does?</h2>
+          <p className="intro">{earlyink.text} <a href={earlyink.link} {...out(earlyink.link)}>{earlyink.linkLabel}</a></p>
+          <Guess />
+          <p className="small credit">The base model, its architecture and its original training are <a href="https://github.com/greydanus/pengpt" target="_blank" rel="noopener noreferrer">PenGPT</a>, by Sam Greydanus. I added the reinforcement learning.</p>
+        </section>
 
-        <Chapter id="education" side="right">
-          <h2><Hand>IIT Tirupati</Hand></h2>
-          <p className="meta">Indian Institute of Technology, Tirupati<br />2020 - 2024</p>
-          <p className="lead">B.Tech in Computer Science and Engineering, at the foot of the Tirumala hills.</p>
-          <dl><div><dt>8.5</dt><dd>CGPA out of 10</dd></div></dl>
-        </Chapter>
+        <section id="projects">
+          <h2>Projects</h2>
+          {rest.map((p) => (
+            <article key={p.id} id={p.id} className="row">
+              <div>
+                <h3>{p.title}</h3>
+                <p className="when">{p.kind}, {p.period.replace(' - ', ' to ')}</p>
+                <p>{p.text}</p>
+                <p>{p.role}</p>
+                <a href={p.link} {...out(p.link)}>{p.linkLabel}</a>
+              </div>
+              {p.id === 'dhwani' ? <Tone /> : <Stage scene={p.id} />}
+            </article>
+          ))}
+        </section>
 
-        <Chapter id="contact" side="end">
-          <h2 className="only-plain"><Hand>Say hello</Hand></h2>
-          <p className="lead only-world">It was one line the whole way. Say hello.</p>
-          <ul className="links">{links.map((l) => <li key={l.label}><a href={l.href} {...(l.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{l.label}</a></li>)}</ul>
-        </Chapter>
+        <section id="education" className="plainrow">
+          <h2>Education</h2>
+          <p><b>Indian Institute of Technology, Tirupati.</b> B.Tech in Computer Science and Engineering, 2020 to 2024. CGPA 8.5 out of 10.</p>
+        </section>
       </main>
-    </Journey>
+      <footer id="contact">
+        <h2>Say hello</h2>
+        <Links />
+        <p className="small">There’s also a <Link href="/one-line">3D version of this site</Link>, drawn in one line.</p>
+      </footer>
+    </div>
   )
 }
