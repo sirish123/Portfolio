@@ -89,5 +89,5 @@ export const links = [
   { label: 'Email', href: 'mailto:sirishzlq2024@gmail.com' },
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/sirish-sekhar-6896b51a7' },
   { label: 'GitHub', href: 'https://github.com/sirish123' },
-  { label: 'X', href: 'https://x.com/sirishzlq2024' },
+  { label: 'X', href: 'https://x.com/sirishsekhar' },
 ]

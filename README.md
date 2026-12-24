@@ -2,11 +2,11 @@
 
 **[sirish123.github.io/Portfolio](https://sirish123.github.io/Portfolio/)**
 
-A plain page about my work, with small animations you can play with. Each one is drawn on a canvas in code (`src/play/`).
+My work, research and projects, with small animations you can play with. Each one is drawn on a canvas in code (`src/play/`).
 
-![The home page: "Hi, I'm Sirish." beside nine line drawings](docs/home.png)
+![The home page: a short bio, a photo, and selected work with a small doodle beside each item](docs/home.png)
 
-The doodles and the guessing game use [EarlyInk](https://huggingface.co/sirish27/earlyink), my fine-tuned version of [PenGPT](https://github.com/greydanus/pengpt) by Sam Greydanus. The base model, its architecture and its original training are his work.
+The drawings on the Research page and in the guessing game use [EarlyInk](https://huggingface.co/sirish27/earlyink), my fine-tuned version of [PenGPT](https://github.com/greydanus/pengpt) by Sam Greydanus. The base model, its architecture and its original training are his work.
 
 ## The 3D version: One line
 

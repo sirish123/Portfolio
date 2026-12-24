@@ -1,4 +1,5 @@
 import drawings from '@/data/drawings.json'
+import { doodles } from './doodles'
 import { TrailMascot } from '@/world/trail'
 
 export interface Drawing { name: string; ai: number | null; s: number[][] }
@@ -216,4 +217,5 @@ export const SCENES: Record<string, { make: () => Scene; label: string; hint?: s
   thinktrail: { make: trail, label: 'Trail, the ThinkTrail mascot, reacting as you work', hint: 'Tap Trail' },
   evar: { make: risk, label: 'One agent settles on a small hill while a risk-seeking one jumps until it reaches the tall one' },
   'grow-simplee': { make: routes, label: 'Three delivery routes being untangled', hint: 'Tap to add a stop' },
+  ...doodles({ sketch, INK, BLUE, GREEN }),
 }
